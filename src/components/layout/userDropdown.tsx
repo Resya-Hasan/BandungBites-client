@@ -37,17 +37,35 @@ export default function UserDropdown({ avatar, onLogout }: Props) {
 
             <div
                 role="menu"
-                className={`absolute right-0 mt-2 w-40 origin-top-right rounded-md bg-sand shadow-xl border border-espresso/10 
-                transition-all duration-200 ease-out
+                className={`absolute right-0 mt-2 w-40 origin-top-right rounded-md bg-white shadow-xl
+                transition-all duration-200 ease-out z-50
                 ${open
                         ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
                         : "opacity-0 scale-95 -translate-y-1 pointer-events-none"}`}
             >
                 <Link
+                    to="/favorites"
+                    role="menuitem"
+                    onClick={() => setOpen(false)}
+                    className="block md:hidden px-4 py-2 text-espresso hover:bg-sand rounded-t-md"
+                >
+                    Favorites
+                </Link>
+
+                <Link
+                    to="/cart"
+                    role="menuitem"
+                    onClick={() => setOpen(false)}
+                    className="block md:hidden px-4 py-2 text-espresso hover:bg-sand rounded-t-md"
+                >
+                    Cart
+                </Link>
+
+                <Link
                     to="/profile"
                     role="menuitem"
                     onClick={() => setOpen(false)}
-                    className="block px-4 py-2 text-espresso hover:bg-sand-dark rounded-t-md"
+                    className="block px-4 py-2 text-espresso hover:bg-sand rounded-t-md"
                 >
                     Profile
                 </Link>
@@ -57,7 +75,7 @@ export default function UserDropdown({ avatar, onLogout }: Props) {
                         setOpen(false);
                         onLogout();
                     }}
-                    className="block w-full text-left px-4 py-2 text-red-600 hover:bg-sand-dark rounded-b-md cursor-pointer"
+                    className="block w-full text-left px-4 py-2 text-red-600 hover:bg-sand rounded-b-md cursor-pointer"
                 >
                     Log Out
                 </button>

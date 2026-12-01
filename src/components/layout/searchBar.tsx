@@ -68,24 +68,23 @@ export const SearchBar = () => {
     }
 
     return (
-        <div ref={ref} className="relative">
+        <div ref={ref} className="md:relative">
             <Input
                 label=""
                 placeholder="Search..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 onFocus={() => search.trim() && setOpen(true)}
-                className="border border-espresso/20 rounded-md px-3 py-2 focus-within:ring-2 focus-within:ring-amber"
+                className="border border-espresso/20 rounded-md px-3 py-[0.2rem] md:py-2 focus-within:ring-2 focus-within:ring-amber w-40 md:w-auto"
                 icon={<CiSearch />}
-                iconStyle="text-espresso text-xl"
+                iconStyle="text-espresso text-sm md:text-xl"
             />
 
             <div
-                className={`absolute left-0 top-full mt-2 w-[calc(100vw-2rem)] sm:w-80 max-h-96 overflow-y-auto rounded-md bg-white shadow-lg border border-espresso/10 z-50
-                transition-all duration-200 ease-out origin-top
+                className={`absolute left-1/2 top-full mt-2 w-[calc(100vw-2rem)] max-w-sm md:left-0 md:w-80 md:max-w-none max-h-96 overflow-y-auto rounded-md bg-white shadow-lg border border-espresso/10 z-50 transition-all duration-200 ease-out origin-top
                 ${open
-                    ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
-                    : "opacity-0 scale-95 -translate-y-1 pointer-events-none"}`}
+                        ? "opacity-100 scale-100 -translate-x-1/2 md:translate-x-0 translate-y-0 pointer-events-auto"
+                        : "opacity-0 scale-95 -translate-x-1/2 md:translate-x-0 -translate-y-1 pointer-events-none"}`}
             >
                 {loading ? (
                     <p className="px-4 py-3 text-sm text-espresso/60">Searching...</p>

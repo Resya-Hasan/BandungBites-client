@@ -20,7 +20,7 @@ export default function BannerCarousel() {
       autoplay={{ delay: 4000, disableOnInteraction: false }}
       navigation
       pagination={{ clickable: true }}
-      className="w-full"
+      className="banner-swiper group w-full"
     >
       {banners.map((banner) => (
         <SwiperSlide key={banner.id}>
