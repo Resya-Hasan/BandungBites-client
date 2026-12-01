@@ -32,33 +32,33 @@ export const Navbar = () => {
     }
 
     return (
-        <nav className="navbar flex justify-between items-center p-4 bg-sand border-b border-espresso/20">
+        <nav className="navbar relative flex justify-between items-center p-4 bg-sand border-b border-espresso/20">
             <div className="logo">
-                <h1 className="font-serif text-2xl font-bold text-espresso">Bandung Bites</h1>
+                <h1 className="font-serif text-lg md:text-2xl font-bold text-espresso">Bandung Bites</h1>
             </div>
-            <div className="nav-links flex space-x-4">
+            <div className="nav-links flex space-x-2 md:space-x-4">
                 <SearchBar />
                 {isAuthenticated ? (
                     <div className="flex items-center space-x-4">
-                        <Link to="/cart" className="text-espresso hover:text-amber">Cart</Link>
-                        <Link to="/favorites" className="text-espresso hover:text-amber">Favorites</Link>
+                        <Link to="/cart" className="hidden md:block text-espresso hover:text-amber">Cart</Link>
+                        <Link to="/favorites" className="hidden md:block text-espresso hover:text-amber">Favorites</Link>
                         <UserDropdown avatar={avatar || ""} onLogout={handleLogout} />
                     </div>
                 ) : (
-                    <>
+                    <div className="flex items-center space-x-2">
                         <Link
                             to="/register"
-                            className="text-roast border border-roast rounded-md py-2 px-4 hover:text-white hover:bg-roast/95 hover:border-roast/95 transition duration-300 ease-in-out"
+                            className="hidden md:block text-roast border border-roast rounded-md py-1.5 md:py-2 px-2 md:px-4 text-[0.8rem] md:text-base hover:text-white hover:bg-roast/95 hover:border-roast/95 transition duration-300 ease-in-out"
                         >
                             Register
                         </Link>
                         <Link
                             to="/login"
-                            className="bg-roast text-white rounded-md py-2 px-4 hover:bg-roast/95 transition duration-300 ease-in-out"
+                            className="bg-roast text-white rounded-md py-2 px-2 md:px-4 text-[0.8rem] md:text-base hover:bg-roast/95 transition duration-300 ease-in-out"
                         >
                             Login
                         </Link>
-                    </>
+                    </div>
                 )}
 
             </div>

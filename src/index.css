@@ -2,6 +2,12 @@
 @import 'tailwindcss';
 
 @theme {
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 875px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1800px;
+
   --color-cream: #FBF5EA;
   --color-sand: #F0E4CE;
   --color-sand-dark: #EADFCB;
@@ -11,6 +17,7 @@
   --color-toska: #1F8A83;
   --color-toska-dark: #136B66;
   --color-toska-50: #D6EEEB;
+  --color-gold: #ffc72e;
 
   --font-serif: 'Fraunces', Georgia, serif;
   --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
@@ -59,4 +66,36 @@
 
 body {
   background-color: var(--color-sand);
+}
+
+.banner-swiper {
+  --swiper-theme-color: var(--color-roast);
+
+  --swiper-pagination-bullet-inactive-color: #ffffff;
+  --swiper-pagination-bullet-inactive-opacity: 0.6;
+
+  --swiper-navigation-size: 24px;
+}
+
+/* sembunyi default, muncul saat hover */
+.banner-swiper .swiper-button-prev,
+.banner-swiper .swiper-button-next,
+.banner-swiper .swiper-pagination {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.banner-swiper:hover .swiper-button-prev,
+.banner-swiper:hover .swiper-button-next,
+.banner-swiper:hover .swiper-pagination {
+  opacity: 1;
+}
+
+/* di layar sentuh (tanpa hover), tetap tampilkan */
+@media (hover: none) {
+  .banner-swiper .swiper-button-prev,
+  .banner-swiper .swiper-button-next,
+  .banner-swiper .swiper-pagination {
+    opacity: 1;
+  }
 }
