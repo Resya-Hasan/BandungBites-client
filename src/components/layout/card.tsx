@@ -1,8 +1,8 @@
-import { MdFavoriteBorder, MdFavorite } from "react-icons/md";
 import type { MenuItemCardProps } from "../../types/menuItem";
 import { formatIDRtoUSD } from "../../utils/currency";
+{/* <MdFavoriteBorder /> */ }
 
-const Card = ({ menu }: MenuItemCardProps) => {
+const Card = ({ menu, action }: MenuItemCardProps) => {
     return (
         <div className="w-full h-auto bg-white rounded-lg shadow-md">
             <div className="relative">
@@ -11,10 +11,9 @@ const Card = ({ menu }: MenuItemCardProps) => {
                     alt="menu Item Image"
                     className="w-full h-32 xl:h-50 object-cover rounded-t-md"
                 />
-                {/* favorite icon */}
-                <button className="absolute bottom-2 right-2 p-2 bg-white/80 hover:bg-white rounded-full shadow text-red-500 text-xl">
-                    <MdFavoriteBorder />
-                </button>
+
+                {action && action}
+            
             </div>
             <div className="flex flex-col gap-2 p-4">
                 <h2 className="font-serif text-lg xl:text-xl line-clamp-1 font-semibold">{menu.name_en}</h2>

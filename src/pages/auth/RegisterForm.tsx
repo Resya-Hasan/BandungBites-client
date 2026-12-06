@@ -1,5 +1,5 @@
 import { Input } from "../../components/ui/input"
-import { Button } from "../../components/ui/btton"
+import { Button } from "../../components/ui/button"
 import { register } from "../../api/authApi"
 import { useState } from "react"
 import axios from "axios"
