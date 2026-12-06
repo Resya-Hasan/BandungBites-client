@@ -32,15 +32,6 @@ const Home = () => {
         }
     };
 
-    // const addFavoriteHandler = async (menuItemId: string) => {
-    //     try {
-    //         const result = await addFavorite(menuItemId);
-    //         console.log("Favorite added:", result);
-    //     } catch (err) {
-    //         console.error("Error adding favorite:", err);
-    //     }
-    // }
-
     const toggleFavoriteHandler = async (menuItemId: string) => {
         const wasFavorite = favoriteIds.has(menuItemId);
 

@@ -1,21 +1,5 @@
 import api from "./axiosInstance";
-
-type Rating = {
-    average: number;
-    count: number;
-}
-
-type MenuItem = {
-    _id: string;
-    name_id: string;
-    name_en: string;
-    description_id: string;
-    description_en: string;
-    price: number;
-    imageUrl: string;
-    category: string;
-    rating: Rating;
-}
+import type { MenuItem } from "../types/menuItem";
 
 type FavoriteData = {
     _id: string;
