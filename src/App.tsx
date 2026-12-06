@@ -12,6 +12,7 @@ import PublicRoute from './components/auth/PublicRoute'
 import Profile from './pages/user/Profile'
 import { toastOptions } from './utils/toastOptions'
 import MainLayout from './layouts/MainLayout'
+import Favorite from './pages/user/Favorite'
 
 function App() {
   const dispatch = useDispatch<AppDispatch>();
@@ -42,6 +43,7 @@ function App() {
 
           <Route element={<ProtectedRoute />}>
             <Route path="/profile" element={<Profile />} />
+            <Route path="/favorites" element={<Favorite />} />
           </Route>
         </Routes>
       )}
