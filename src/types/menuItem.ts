@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 export interface MenuItem {
     _id: string
     category: {
@@ -24,5 +26,6 @@ export interface MenuItem {
 }
 
 export interface MenuItemCardProps {
-    menu: MenuItem
+    menu: MenuItem,
+    action?: ReactNode;
 }
