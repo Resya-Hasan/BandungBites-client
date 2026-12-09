@@ -40,7 +40,7 @@ export const Navbar = () => {
                 <SearchBar />
                 {isAuthenticated ? (
                     <div className="flex items-center space-x-4">
-                        <Link to="/cart" className="hidden md:block text-espresso hover:text-amber">Cart</Link>
+                        <Link to="/orders" className="hidden md:block text-espresso hover:text-amber">Order</Link>
                         <Link to="/favorites" className="hidden md:block text-espresso hover:text-amber">Favorites</Link>
                         <UserDropdown avatar={avatar || ""} onLogout={handleLogout} />
                     </div>

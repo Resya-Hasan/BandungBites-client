@@ -3,6 +3,7 @@ import { Route, Routes } from "react-router"
 import { Toaster } from 'react-hot-toast'
 import { AuthPage } from './pages/auth/AuthPage'
 import Home from './pages/user/Home'
+import MenuItemDetail from './pages/user/MenuItemDetail'
 import { useDispatch, useSelector } from 'react-redux';
 import type { AppDispatch, RootState } from './store/store'
 import { refreshSession } from './features/auth/authSlice'
@@ -13,6 +14,7 @@ import Profile from './pages/user/Profile'
 import { toastOptions } from './utils/toastOptions'
 import MainLayout from './layouts/MainLayout'
 import Favorite from './pages/user/Favorite'
+import Order from './pages/user/Order'
 
 function App() {
   const dispatch = useDispatch<AppDispatch>();
@@ -34,6 +36,7 @@ function App() {
         <Routes>
           <Route element={<MainLayout />}>
             <Route path="/" element={<Home />} />
+            <Route path="/menu/:id" element={<MenuItemDetail />} />
           </Route>
 
           <Route element={<PublicRoute />}>
@@ -44,6 +47,7 @@ function App() {
           <Route element={<ProtectedRoute />}>
             <Route path="/profile" element={<Profile />} />
             <Route path="/favorites" element={<Favorite />} />
+            <Route path="/orders" element={<Order />} />
           </Route>
         </Routes>
       )}
