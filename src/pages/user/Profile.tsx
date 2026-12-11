@@ -1,11 +1,17 @@
 import { useEffect } from "react"
 import { getMe } from "../../api/authApi"
 import axios from "axios"
+import { useSelector } from "react-redux"
+import type { RootState } from "../../store/store"
 
 const Profile = () => {
+    const accessToken = useSelector(
+        (state: RootState) => state.auth.accessToken
+    )
+
     const fetchProfile = async () => {
         try {
-            const response = await getMe()
+            const response = await getMe(accessToken)
             console.log(response)
         } catch (err) {
             if (axios.isAxiosError(err)) {

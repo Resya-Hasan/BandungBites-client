@@ -53,12 +53,12 @@ export default function UserDropdown({ avatar, onLogout }: Props) {
                 </Link>
 
                 <Link
-                    to="/cart"
+                    to="/orders"
                     role="menuitem"
                     onClick={() => setOpen(false)}
                     className="block md:hidden px-4 py-2 text-espresso hover:bg-sand rounded-t-md"
                 >
-                    Cart
+                    Order
                 </Link>
 
                 <Link

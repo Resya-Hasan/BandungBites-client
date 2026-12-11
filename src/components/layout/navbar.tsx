@@ -32,7 +32,7 @@ export const Navbar = () => {
     }
 
     return (
-        <nav className="navbar relative flex justify-between items-center p-4 bg-sand border-b border-espresso/20">
+        <nav className="navbar sticky top-0 z-50 flex justify-between items-center p-4 bg-sand border-b border-espresso/20">
             <div className="logo">
                 <Link to="/" className="font-serif text-lg md:text-2xl font-bold text-espresso">Bandung Bites</Link>
             </div>
@@ -40,7 +40,7 @@ export const Navbar = () => {
                 <SearchBar />
                 {isAuthenticated ? (
                     <div className="flex items-center space-x-4">
-                        <Link to="/cart" className="hidden md:block text-espresso hover:text-amber">Cart</Link>
+                        <Link to="/orders" className="hidden md:block text-espresso hover:text-amber">Order</Link>
                         <Link to="/favorites" className="hidden md:block text-espresso hover:text-amber">Favorites</Link>
                         <UserDropdown avatar={avatar || ""} onLogout={handleLogout} />
                     </div>

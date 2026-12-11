@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 
 export interface MenuItem {
     _id: string
@@ -25,7 +24,16 @@ export interface MenuItem {
     __v: number
 }
 
-export interface MenuItemCardProps {
-    menu: MenuItem,
-    action?: ReactNode;
+export interface ResponseMenuItems {
+    statusCode: number
+    success: boolean
+    message: string
+    data: MenuItem[]
+}
+
+export interface ResponseMenuItem {
+    statusCode: number
+    success: boolean
+    message: string
+    data: MenuItem
 }

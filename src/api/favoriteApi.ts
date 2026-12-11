@@ -1,23 +1,5 @@
 import api from "./axiosInstance";
-import type { MenuItem } from "../types/menuItem";
-
-type FavoriteData = {
-    _id: string;
-    user: string;
-    menuItem: MenuItem;
-    createdAt: string;
-    updatedAt: string;
-}
-
-type FavoriteResponse<T> = {
-    statusCode: number;
-    success: boolean;
-    message: string;
-    data: T;
-}
-
-type favoriteListResponse = FavoriteResponse<FavoriteData[]>;
-type ToogleFavoriteResponse = FavoriteResponse<FavoriteData>;
+import type { favoriteListResponse, ToogleFavoriteResponse } from "../types/favorite";
 
 export const getFavorites = async () => {
     const response = await api.get<favoriteListResponse>("/favorite");
