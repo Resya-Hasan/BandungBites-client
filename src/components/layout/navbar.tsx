@@ -32,7 +32,7 @@ export const Navbar = () => {
     }
 
     return (
-        <nav className="navbar relative flex justify-between items-center p-4 bg-sand border-b border-espresso/20">
+        <nav className="navbar sticky top-0 z-50 flex justify-between items-center p-4 bg-sand border-b border-espresso/20">
             <div className="logo">
                 <Link to="/" className="font-serif text-lg md:text-2xl font-bold text-espresso">Bandung Bites</Link>
             </div>

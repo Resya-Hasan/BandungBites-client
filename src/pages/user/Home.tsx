@@ -1,16 +1,19 @@
 import BannerCarousel from "../../components/layout/bannerCarousel";
 import Card from "../../components/layout/card";
 import { useEffect, useState } from "react";
+import FavoriteButton from "../../components/ui/FavoriteButton";
 import { getAllMenuItems } from "../../api/menuItemApi"
 import type { MenuItem } from "../../types/menuItem";
-import { Button } from "../../components/ui/button";
-import { MdFavorite, MdFavoriteBorder } from "react-icons/md";
-import { addFavorite, getFavorites } from "../../api/favoriteApi";
+import { useFavorites } from "../../hooks/useFavorites";
+
 
 const Home = () => {
     const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
-    const [favoriteIds, setFavoriteIds] = useState<Set<string>>(new Set());
-    const [poppingId, setPoppingId] = useState<string | null>(null);
+    const {
+        favoriteIds,
+        poppingId,
+        toggleFavoriteHandler
+    } = useFavorites();
 
     const fetcMenuItems = async () => {
         try {
@@ -21,45 +24,8 @@ const Home = () => {
         }
     }
 
-    const fetchFavorites = async () => {
-        try {
-            const favorites = await getFavorites();
-            const ids = favorites.data.map((fav: { menuItem?: { _id: string } }) => fav.menuItem?._id)
-                .filter(Boolean) as string[];
-            setFavoriteIds(new Set(ids));
-        } catch (err) {
-            console.error("Error fetching favorites:", err);
-        }
-    };
-
-    const toggleFavoriteHandler = async (menuItemId: string) => {
-        const wasFavorite = favoriteIds.has(menuItemId);
-
-        // optimistic update
-        setFavoriteIds((prev) => {
-            const next = new Set(prev);
-            wasFavorite ? next.delete(menuItemId) : next.add(menuItemId);
-            return next;
-        });
-        setPoppingId(menuItemId);
-        setTimeout(() => setPoppingId(null), 350);
-
-        try {
-            await addFavorite(menuItemId);
-        } catch (err) {
-            console.error("Error toggling favorite:", err);
-            // rollback
-            setFavoriteIds((prev) => {
-                const next = new Set(prev);
-                wasFavorite ? next.add(menuItemId) : next.delete(menuItemId);
-                return next;
-            });
-        }
-    };
-
     useEffect(() => {
         fetcMenuItems();
-        fetchFavorites();
     }, [])
 
     return (
@@ -75,11 +41,10 @@ const Home = () => {
                                 key={menuItem._id}
                                 menu={menuItem}
                                 action={
-                                    <Button
-                                        className={`absolute bottom-2 right-2 p-2 bg-white/80 hover:bg-white rounded-full shadow text-red-500 text-xl ${poppingId === menuItem._id ? "heart-pop" : ""
-                                            }`}
-                                        IconButton={isFavorite ? MdFavorite : MdFavoriteBorder}
-                                        onClick={() => toggleFavoriteHandler(menuItem._id)}
+                                    <FavoriteButton
+                                        isFavorite={isFavorite}
+                                        isPopping={poppingId === menuItem._id}
+                                        onToggle={() => toggleFavoriteHandler(menuItem._id)}
                                     />
                                 }
                             />
