@@ -6,6 +6,7 @@ import { Button } from "../../components/ui/button";
 import FavoriteButton from "../../components/ui/FavoriteButton";
 import { useFavorites } from "../../hooks/useFavorites";
 import { formatIDRtoUSD } from "../../utils/currency";
+import { createOrder } from "../../api/orderApi";
 
 const MAX_QUANTITY = 99;
 const MAX_NOTES = 200;
@@ -50,6 +51,24 @@ const MenuItemDetail = () => {
         }
     };
 
+    const handleOrderNow = async () => {
+        if (!menuItem) return;
+        const items = [{menuItemId: menuItem._id, quantity, notesItem: notes.trim()}]
+        const payload = { items, notes: "", type: "delivery", tableNumber: "", deliveryAddress: "jl.bojong loa",  };
+        
+        try {
+            setLoading(true);
+            setError(null);
+            const result  = await createOrder(payload);
+            console.log("Order created:", result);
+        } catch(err) {
+            console.error("Error creating order:", err);
+            setError("Failed to create order. Please try again.");
+        } finally {
+            setLoading(false);
+        }
+    }
+
     const handleQuantityChange = (newQuantity: number) => {
         setQuantity(Math.min(MAX_QUANTITY, Math.max(1, newQuantity)));
     };
@@ -90,7 +109,7 @@ const MenuItemDetail = () => {
             />
             <Button
                 name="Order Now"
-                onClick={() => console.log("Order now", payload)}
+                onClick={() => handleOrderNow()}
                 className="flex-1 rounded-2xl bg-roast px-4 py-3 font-semibold text-white shadow-md transition hover:bg-espresso active:scale-[0.98]"
             />
         </div>
