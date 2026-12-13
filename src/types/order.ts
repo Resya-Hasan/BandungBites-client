@@ -15,6 +15,8 @@ export interface OrderItem {
     subtotal: number;
 }
 
+export type OrderStatus = "pending" | "preparing" | "ready" | "completed" | "cancelled";
+
 export interface Order {
     _id: string;
     orderNumber: string;
@@ -27,6 +29,7 @@ export interface Order {
     notes: string;
     createdAt: string;
     updatedAt: string;
+    status?: OrderStatus;
 }
 
 export interface ResponseOrders {

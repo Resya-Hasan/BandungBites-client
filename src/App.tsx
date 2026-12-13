@@ -15,6 +15,8 @@ import { toastOptions } from './utils/toastOptions'
 import MainLayout from './layouts/MainLayout'
 import Favorite from './pages/user/Favorite'
 import Order from './pages/user/Order'
+import Checkout from './pages/user/checkout'
+import OrderDetail from './pages/user/OrderDetail'
 
 function App() {
   const dispatch = useDispatch<AppDispatch>();
@@ -48,6 +50,8 @@ function App() {
             <Route path="/profile" element={<Profile />} />
             <Route path="/favorites" element={<Favorite />} />
             <Route path="/orders" element={<Order />} />
+            <Route path="/orders/:id" element={<OrderDetail />} />
+            <Route path="/checkout" element={<Checkout />} />
           </Route>
         </Routes>
       )}
