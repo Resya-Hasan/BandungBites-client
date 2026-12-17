@@ -6,6 +6,7 @@ import { Button } from "../../components/ui/button";
 import FavoriteButton from "../../components/ui/FavoriteButton";
 import { useFavorites } from "../../hooks/useFavorites";
 import { formatIDRtoUSD } from "../../utils/currency";
+import { addItemToCart } from "../../api/cartApi";
 
 const MAX_QUANTITY = 99;
 const MAX_NOTES = 200;
@@ -69,6 +70,23 @@ const MenuItemDetail = () => {
         setQuantity(Math.min(MAX_QUANTITY, Math.max(1, newQuantity)));
     };
 
+    const handleAddToCart = async () => {
+        try {
+            if (!menuItem) return;
+            setLoading(true);
+            setError(null);
+            await addItemToCart(menuItem._id, quantity);
+            navigate("/cart");
+        } catch (err) {
+            console.error("Error adding item to cart:", err);
+            setError("Failed to add item to cart. Please try again.");
+        } finally {
+            setLoading(false);
+            setQuantity(1);
+            setNotes("");
+        }
+    };
+
     useEffect(() => {
         if (id) fetchMenuItemDetail();
     }, [id]);
@@ -94,13 +112,11 @@ const MenuItemDetail = () => {
     const totalPrice = unitPrice * quantity;
     const hasReviews = menuItem.rating.count > 0;
 
-    const payload = { id: menuItem._id, quantity, notes: notes.trim() };
-
     const actions = (
         <div className="flex gap-3">
             <Button
                 name="Add to Cart"
-                onClick={() => console.log("Add to cart", payload)}
+                onClick={() => handleAddToCart()}
                 className="flex-1 rounded-2xl border-2 border-roast px-4 py-3 font-semibold text-roast transition hover:bg-roast/10 active:scale-[0.98]"
             />
             <Button

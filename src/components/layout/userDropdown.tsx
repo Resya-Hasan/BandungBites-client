@@ -44,6 +44,15 @@ export default function UserDropdown({ avatar, onLogout }: Props) {
                         : "opacity-0 scale-95 -translate-y-1 pointer-events-none"}`}
             >
                 <Link
+                    to="/orders"
+                    role="menuitem"
+                    onClick={() => setOpen(false)}
+                    className="block md:hidden px-4 py-2 text-espresso hover:bg-sand rounded-t-md"
+                >
+                    Order
+                </Link>
+
+                <Link
                     to="/favorites"
                     role="menuitem"
                     onClick={() => setOpen(false)}
@@ -53,12 +62,12 @@ export default function UserDropdown({ avatar, onLogout }: Props) {
                 </Link>
 
                 <Link
-                    to="/orders"
+                    to="/cart"
                     role="menuitem"
                     onClick={() => setOpen(false)}
                     className="block md:hidden px-4 py-2 text-espresso hover:bg-sand rounded-t-md"
                 >
-                    Order
+                    Cart
                 </Link>
 
                 <Link
