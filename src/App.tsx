@@ -17,6 +17,7 @@ import Favorite from './pages/user/Favorite'
 import Order from './pages/user/Order'
 import Checkout from './pages/user/checkout'
 import OrderDetail from './pages/user/OrderDetail'
+import Cart from './pages/user/cart'
 
 function App() {
   const dispatch = useDispatch<AppDispatch>();
@@ -51,6 +52,7 @@ function App() {
             <Route path="/favorites" element={<Favorite />} />
             <Route path="/orders" element={<Order />} />
             <Route path="/orders/:id" element={<OrderDetail />} />
+            <Route path="/cart" element={<Cart />} />
             <Route path="/checkout" element={<Checkout />} />
           </Route>
         </Routes>
