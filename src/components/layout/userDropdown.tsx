@@ -1,14 +1,20 @@
-// UserDropdown.tsx
-import { useState, useRef, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
+import { MdLogout, MdPersonOutline, MdReceiptLong } from "react-icons/md";
 
 type Props = {
-    avatar: string;
+    avatar?: string;
+    name?: string;
+    email?: string;
     onLogout: () => void;
 };
 
-export default function UserDropdown({ avatar, onLogout }: Props) {
+const ITEM =
+    "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition duration-200 active:scale-[0.98]";
+
+export default function UserDropdown({ avatar, name, email, onLogout }: Props) {
     const [open, setOpen] = useState(false);
+    const [avatarFailed, setAvatarFailed] = useState(false);
     const ref = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
@@ -24,70 +30,95 @@ export default function UserDropdown({ avatar, onLogout }: Props) {
         };
     }, []);
 
+    const initial = (name?.trim()[0] ?? "U").toUpperCase();
+    const stagger = (i: number) => ({ transitionDelay: open ? `${60 + i * 45}ms` : "0ms" });
+    const itemAnim = `transition-all duration-300 ${open ? "translate-x-0 opacity-100" : "translate-x-2 opacity-0"}`;
+
     return (
-        <div ref={ref} className="relative mt-1">
+        <div ref={ref} className="relative">
             <button
                 onClick={() => setOpen((o) => !o)}
                 aria-haspopup="menu"
                 aria-expanded={open}
-                className="rounded-full focus:outline-none focus:ring-2 focus:ring-amber"
+                aria-label="Account menu"
+                className={`block rounded-full ring-2 ring-offset-2 ring-offset-sand transition duration-300 hover:scale-105 active:scale-95 focus:outline-none ${open ? "ring-toska" : "ring-transparent hover:ring-toska/50"
+                    }`}
             >
-                <img src={avatar} alt="User Avatar" className="w-8 h-8 rounded-full" />
+                {avatar && !avatarFailed ? (
+                    <img
+                        src={avatar}
+                        alt="User avatar"
+                        onError={() => setAvatarFailed(true)}
+                        className="h-9 w-9 rounded-full object-cover"
+                    />
+                ) : (
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-toska text-sm font-bold text-white">
+                        {initial}
+                    </span>
+                )}
             </button>
 
             <div
                 role="menu"
-                className={`absolute right-0 mt-2 w-40 origin-top-right rounded-md bg-white shadow-xl
-                transition-all duration-200 ease-out z-50
-                ${open
-                        ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
-                        : "opacity-0 scale-95 -translate-y-1 pointer-events-none"}`}
+                className={`absolute right-0 z-50 mt-3 w-64 origin-top-right rounded-2xl bg-white p-2 shadow-xl ring-1 ring-sand-dark/60 transition-all duration-200 ease-out ${open
+                        ? "pointer-events-auto translate-y-0 scale-100 opacity-100"
+                        : "pointer-events-none -translate-y-1 scale-95 opacity-0"
+                    }`}
             >
-                <Link
-                    to="/orders"
-                    role="menuitem"
-                    onClick={() => setOpen(false)}
-                    className="block md:hidden px-4 py-2 text-espresso hover:bg-sand rounded-t-md"
-                >
-                    Order
-                </Link>
+                {/* pointer kecil */}
+                <span
+                    aria-hidden
+                    className="absolute -top-1.5 right-3 h-3 w-3 rotate-45 bg-white ring-1 ring-sand-dark/60 [clip-path:polygon(0_0,100%_0,0_100%)]"
+                />
 
-                <Link
-                    to="/favorites"
-                    role="menuitem"
-                    onClick={() => setOpen(false)}
-                    className="block md:hidden px-4 py-2 text-espresso hover:bg-sand rounded-t-md"
-                >
-                    Favorites
-                </Link>
+                {(name || email) && (
+                    <div className="mb-1 flex items-center gap-3 rounded-xl bg-cream px-3 py-3">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-toska font-bold text-white">
+                            {initial}
+                        </span>
+                        <div className="min-w-0">
+                            {name && <p className="truncate font-semibold text-espresso">{name}</p>}
+                            {email && <p className="truncate text-xs text-muted">{email}</p>}
+                        </div>
+                    </div>
+                )}
 
-                <Link
-                    to="/cart"
-                    role="menuitem"
-                    onClick={() => setOpen(false)}
-                    className="block md:hidden px-4 py-2 text-espresso hover:bg-sand rounded-t-md"
-                >
-                    Cart
-                </Link>
+                <div style={stagger(0)} className={itemAnim}>
+                    <Link
+                        to="/profile"
+                        role="menuitem"
+                        onClick={() => setOpen(false)}
+                        className={`${ITEM} text-espresso hover:bg-sand`}
+                    >
+                        <MdPersonOutline className="text-xl text-muted" /> My profile
+                    </Link>
+                </div>
 
-                <Link
-                    to="/profile"
-                    role="menuitem"
-                    onClick={() => setOpen(false)}
-                    className="block px-4 py-2 text-espresso hover:bg-sand rounded-t-md"
-                >
-                    Profile
-                </Link>
-                <button
-                    role="menuitem"
-                    onClick={() => {
-                        setOpen(false);
-                        onLogout();
-                    }}
-                    className="block w-full text-left px-4 py-2 text-red-600 hover:bg-sand rounded-b-md cursor-pointer"
-                >
-                    Log Out
-                </button>
+                <div style={stagger(1)} className={itemAnim}>
+                    <Link
+                        to="/orders"
+                        role="menuitem"
+                        onClick={() => setOpen(false)}
+                        className={`${ITEM} text-espresso hover:bg-sand`}
+                    >
+                        <MdReceiptLong className="text-xl text-muted" /> My orders
+                    </Link>
+                </div>
+
+                <hr className="my-1 border-sand-dark" />
+
+                <div style={stagger(2)} className={itemAnim}>
+                    <button
+                        role="menuitem"
+                        onClick={() => {
+                            setOpen(false);
+                            onLogout();
+                        }}
+                        className={`${ITEM} text-red-600 hover:bg-red-50`}
+                    >
+                        <MdLogout className="text-xl" /> Log out
+                    </button>
+                </div>
             </div>
         </div>
     );

@@ -4,45 +4,75 @@ import type { ReactNode } from "react";
 import { Link } from "react-router";
 
 interface MenuItemCardProps {
-    menu: MenuItem,
+    menu: MenuItem;
     action?: ReactNode;
 }
 
 const Card = ({ menu, action }: MenuItemCardProps) => {
+    const hasReviews = (menu.rating?.count ?? 0) > 0;
+    const firstTag = menu.tags?.[0];
+
     return (
-        <div className="relative w-full h-auto bg-white rounded-lg shadow-md hover:scale-103 transition-transform duration-300">
+        <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-sand-dark/60 transition duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-roast/15">
             {/* overlay link: nutupin seluruh card */}
             <Link
                 to={`/menu/${menu._id}`}
                 aria-label={menu.name_en}
-                className="absolute inset-0 z-10 rounded-lg"
+                className="absolute inset-0 z-10 rounded-2xl"
             />
 
-            <div className="relative">
+            <div className="relative overflow-hidden bg-sand">
                 <img
                     src={menu.imageUrl}
-                    alt="menu Item Image"
-                    className="w-full h-32 xl:h-50 object-cover rounded-t-md"
+                    alt={menu.name_en}
+                    loading="lazy"
+                    className="h-36 w-full object-cover transition-transform duration-700 group-hover:scale-110 xl:h-52"
                 />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-espresso/50 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
-                {/* action di atas overlay link */}
-                {action && <div className="relative z-20">{action}</div>}
+                {/* rating chip */}
+                <div className="pointer-events-none absolute bottom-3 left-3 flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-espresso shadow-sm backdrop-blur">
+                    <span className="text-gold">★</span>
+                    {hasReviews ? (
+                        <>
+                            {menu.rating.average.toFixed(1)}
+                            <span className="font-normal text-muted">({menu.rating.count})</span>
+                        </>
+                    ) : (
+                        "New"
+                    )}
+                </div>
+
+                {/* action di atas overlay link, posisinya relatif ke area gambar */}
+                {action && (
+                    <div className="pointer-events-none absolute inset-0 z-20 *:pointer-events-auto">
+                        {action}
+                    </div>
+                )}
             </div>
 
-            <div className="flex flex-col gap-2 p-4">
-                <h2 className="font-serif text-lg xl:text-xl line-clamp-1 font-semibold">{menu.name_en}</h2>
-                <p className="text-gray-600 line-clamp-2 text-sm xl:text-base">{menu.description_en}</p>
-                <div className="flex justify-between">
-                    <p className="font-bold text-toska text-base xl:text-lg">{formatIDRtoUSD(Number(menu.price.toFixed(2)))}</p>
-                    <div className="flex items-center gap-1">
-                        <span className="text-gold text-sm xl:text-base">★</span>
-                        <p className="text-sm xl:text-base">{menu.rating.average.toFixed(1)}</p>
-                        <span className="text-gray-400 text-xs">({menu.rating.count})</span>
-                    </div>
+            <div className="flex flex-1 flex-col gap-2 p-4">
+                {firstTag && (
+                    <span className="w-fit rounded-full bg-toska-50 px-2.5 py-0.5 text-xs font-medium text-toska-dark">
+                        #{firstTag}
+                    </span>
+                )}
+                <h2 className="line-clamp-1 font-serif text-lg font-semibold text-espresso xl:text-xl">
+                    {menu.name_en}
+                </h2>
+                <p className="line-clamp-2 text-sm text-muted xl:text-base">{menu.description_en}</p>
+
+                <div className="mt-auto flex items-center justify-between pt-2">
+                    <p className="text-base font-bold text-toska xl:text-lg">
+                        {formatIDRtoUSD(Number(menu.price.toFixed(2)))}
+                    </p>
+                    <span className="text-xs font-semibold text-roast transition duration-300 md:-translate-x-2 md:opacity-0 md:group-hover:translate-x-0 md:group-hover:opacity-100">
+                        View →
+                    </span>
                 </div>
             </div>
-        </div>
-    )
-}
+        </article>
+    );
+};
 
 export default Card;

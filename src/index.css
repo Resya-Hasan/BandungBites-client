@@ -18,6 +18,7 @@
   --color-toska-dark: #136B66;
   --color-toska-50: #D6EEEB;
   --color-gold: #ffc72e;
+  --color-heart: #fb2b2b;
 
   --font-serif: 'Fraunces', Georgia, serif;
   --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
@@ -25,9 +26,23 @@
   --radius-card: 12px;
   --ease-drawer: cubic-bezier(0.22, 1, 0.36, 1);
 
+  /* animation */
   --animate-shimmer: shimmer 1.2s linear infinite;
   --animate-slide-in: slide-in 0.45s ease-out both;
   --animate-drawer-in: drawer-in 0.35s var(--ease-drawer);
+
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-pop-in: pop-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-float: float 8s ease-in-out infinite;
+
+  --animate-shake: shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+
+  @keyframes shake {
+    10%, 90% { transform: translateX(-1px); }
+    20%, 80% { transform: translateX(3px); }
+    30%, 50%, 70% { transform: translateX(-5px); }
+    40%, 60% { transform: translateX(5px); }
+  }
 
   @keyframes shimmer {
     to {
@@ -55,6 +70,19 @@
     to {
       transform: translateX(0);
     }
+  }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: none; }
+  }
+  @keyframes pop-in {
+    from { opacity: 0; transform: scale(0.6); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0); }
+    50%      { transform: translate(-12px, 14px); }
   }
 }
 

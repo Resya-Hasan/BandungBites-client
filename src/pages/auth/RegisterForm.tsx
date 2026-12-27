@@ -1,155 +1,161 @@
-import { Input } from "../../components/ui/input"
-import { Button } from "../../components/ui/button"
-import { register } from "../../api/authApi"
-import { useState } from "react"
-import axios from "axios"
-import { Link } from "react-router"
-import toast from "react-hot-toast"
-import { useNavigate } from "react-router"
-import { useDispatch } from "react-redux"
-import { setCredentials } from "../../features/auth/authSlice"
+import { useMemo, useState } from "react";
+import { Link, useNavigate } from "react-router";
+import { useDispatch } from "react-redux";
+import toast from "react-hot-toast";
+import { MdMailOutline, MdLockOutline, MdPersonOutline } from "react-icons/md";
+import { register } from "../../api/authApi";
+import { setCredentials } from "../../features/auth/authSlice";
+import LoadingButton from "../../components/ui/LoadingButton";
+import { AuthField } from "./AuthField";
+import { handleAuthError, type FieldErrors } from "./authErrors";
+
+const delay = (i: number) => ({ animationDelay: `${i * 70}ms` });
+
+const STRENGTH = [
+    { label: "Too short", bar: "bg-red-400", text: "text-red-500" },
+    { label: "Weak", bar: "bg-red-400", text: "text-red-500" },
+    { label: "Fair", bar: "bg-gold", text: "text-roast" },
+    { label: "Good", bar: "bg-toska", text: "text-toska-dark" },
+    { label: "Strong", bar: "bg-toska-dark", text: "text-toska-dark" },
+];
+
+const getStrength = (pw: string) => {
+    if (pw.length < 6) return 0;
+    let score = 1; // minimal 6 karakter
+    if (pw.length >= 10) score++;
+    if (/[A-Z]/.test(pw) && /[a-z]/.test(pw)) score++;
+    if (/\d/.test(pw) && /[^A-Za-z0-9]/.test(pw)) score++;
+    return Math.min(score, 4);
+};
 
 export const RegisterForm = () => {
-    const [fieldErrors, setFieldErrors] = useState<{
-        name?: string;
-        email?: string;
-        password?: string;
-    }>({});
+    const [formData, setFormData] = useState({ name: "", email: "", password: "" });
+    const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+    const [loading, setLoading] = useState(false);
+    const [shake, setShake] = useState(false);
 
-    const dispatch = useDispatch()
-    const navigate = useNavigate()
+    const dispatch = useDispatch();
+    const navigate = useNavigate();
 
-    const [formData, setFormData] = useState({
-        name: "",
-        email: "",
-        password: "",
-    })
+    const strength = useMemo(() => getStrength(formData.password), [formData.password]);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
-
-        setFormData((prev) => ({
-            ...prev,
-            [name]: value
-        }))
-    }
+        setFormData((prev) => ({ ...prev, [name]: value }));
+        if (fieldErrors[name]) setFieldErrors((prev) => ({ ...prev, [name]: "" }));
+    };
 
     const handleRegister = async (e: React.FormEvent<HTMLFormElement>) => {
-        e.preventDefault()
+        e.preventDefault();
+        if (loading) return;
 
         try {
-            const result = await register(formData)
+            setLoading(true);
+            setFieldErrors({});
+            const result = await register(formData);
 
-            setFormData({
-                name: "",
-                email: "",
-                password: ""
-            })
-
-            dispatch(setCredentials({
-                user: result.data.user,
-                accessToken: result.data.accessToken
-            }))
+            dispatch(
+                setCredentials({
+                    user: result.data.user,
+                    accessToken: result.data.accessToken,
+                })
+            );
 
             toast.success(result.message);
             navigate("/");
-        } catch (err: unknown) {
-            if (axios.isAxiosError(err)) {
-                const response = err.response?.data;
-
-                if (response?.errors) {
-                    const errors: Record<string, string> = {};
-
-                    response.errors.forEach(
-                        (error: { field: string; message: string }) => {
-                            errors[error.field] = error.message;
-                        }
-                    )
-                    setFieldErrors(errors);
-                }
-            } else {
-                console.error("An unexpected error occurred");
-            }
+        } catch (err) {
+            setFieldErrors(handleAuthError(err));
+            setShake(true);
+            setLoading(false);
         }
-    }
+    };
 
     return (
         <form
             onSubmit={handleRegister}
-            className="bg-white h-full py-6 px-14 flex flex-col gap-4 justify-center overflow-y-auto"
+            noValidate
+            onAnimationEnd={(e) => e.target === e.currentTarget && setShake(false)}
+            className={`flex h-full flex-col justify-center gap-5 overflow-y-auto bg-white px-8 py-8 md:px-12 ${shake ? "motion-safe:animate-shake" : ""
+                }`}
         >
-            <div>
-                <h1 className="text-[2.5rem] font-bold">Register</h1>
-                <h4>Create an account and start ordering.</h4>
+            <div className="space-y-1 motion-safe:animate-fade-up">
+                <h1 className="font-serif text-4xl font-bold text-espresso">Join us</h1>
+                <p className="text-muted">Create an account and start ordering.</p>
             </div>
 
-            <div className="flex flex-col gap-2">
+            <div className="space-y-4">
+                <div className="motion-safe:animate-fade-up" style={delay(1)}>
+                    <AuthField
+                        label="Name"
+                        name="name"
+                        type="text"
+                        icon={<MdPersonOutline />}
+                        placeholder="Your name"
+                        autoComplete="name"
+                        value={formData.name}
+                        onChange={handleChange}
+                        error={fieldErrors.name}
+                    />
+                </div>
 
-                <Input
-                    label="Name"
-                    name="name"
-                    type="name"
-                    placeholder="Enter your name"
-                    autoComplete="name"
-                    className={`p-3 py-3 border 
-                        ${fieldErrors.name ? "border-red-500" : "border-muted"} rounded-lg focus:outline-none focus:ring-2 
-                        ${fieldErrors.name ? "focus:ring-red-500" : "focus:ring-roast"} focus:border-transparent`}
-                    value={formData.name}
-                    onChange={handleChange}
-                    // required
-                />
-                {fieldErrors.name && (
-                    <p className="text-red-500 text-sm">{fieldErrors.name}</p>
-                )}
+                <div className="motion-safe:animate-fade-up" style={delay(2)}>
+                    <AuthField
+                        label="Email"
+                        name="email"
+                        type="email"
+                        icon={<MdMailOutline />}
+                        placeholder="you@example.com"
+                        autoComplete="email"
+                        value={formData.email}
+                        onChange={handleChange}
+                        error={fieldErrors.email}
+                    />
+                </div>
 
-                <Input
-                    label="Email"
-                    name="email"
-                    type="name"
-                    placeholder="Enter your email"
-                    autoComplete="email"
-                    className={`p-3 py-3 border 
-                        ${fieldErrors.email ? "border-red-500" : "border-muted"} rounded-lg focus:outline-none focus:ring-2 
-                        ${fieldErrors.email ? "focus:ring-red-500" : "focus:ring-roast"} focus:border-transparent`}
-                    value={formData.email}
-                    onChange={handleChange}
-                    // required
-                />
+                <div className="space-y-2 motion-safe:animate-fade-up" style={delay(3)}>
+                    <AuthField
+                        label="Password"
+                        name="password"
+                        type="password"
+                        icon={<MdLockOutline />}
+                        placeholder="Create a password"
+                        autoComplete="new-password"
+                        value={formData.password}
+                        onChange={handleChange}
+                        error={fieldErrors.password}
+                    />
 
-                {fieldErrors.email && (
-                    <p className="text-red-500 text-sm">{fieldErrors.email}</p>
-                )}
-
-                <Input
-                    label="Password"
-                    name="password"
-                    type="password"
-                    placeholder="Enter your password"
-                    autoComplete="password"
-                    className={`p-3 py-3 border 
-                        ${fieldErrors.password ? "border-red-500" : "border-muted"} rounded-lg focus:outline-none focus:ring-2 
-                        ${fieldErrors.password ? "focus:ring-red-500" : "focus:ring-roast"} focus:border-transparent`}
-                    value={formData.password}
-                    onChange={handleChange}
-                    // required
-                />
-
-                {fieldErrors.password && (
-                    <p className="text-red-500 text-sm">{fieldErrors.password}</p>
-                )}
+                    {formData.password && (
+                        <div className="space-y-1.5" aria-live="polite">
+                            <div className="flex gap-1.5">
+                                {[1, 2, 3, 4].map((n) => (
+                                    <div
+                                        key={n}
+                                        className={`h-1.5 flex-1 rounded-full transition-colors duration-500 ${n <= strength ? STRENGTH[strength].bar : "bg-sand"
+                                            }`}
+                                    />
+                                ))}
+                            </div>
+                            <p className={`text-xs font-medium ${STRENGTH[strength].text}`}>
+                                {STRENGTH[strength].label}
+                            </p>
+                        </div>
+                    )}
+                </div>
             </div>
 
-            <div className="flex flex-col gap-2">
-                <Button
-                    name="Register"
-                    type="submit"
-                    className="bg-roast text-cream rounded-lg p-1.5"
-                />
+            <div className="motion-safe:animate-fade-up" style={delay(4)}>
+                <LoadingButton type="submit" loading={loading} loadingText="Creating account…" className="w-full">
+                    Create account
+                </LoadingButton>
             </div>
 
-            <p className="text-center text-sm">
-                Already have an account? <Link to="/login" className="text-roast font-semibold">Login</Link>
+            <p className="text-center text-sm text-muted motion-safe:animate-fade-up" style={delay(5)}>
+                Already have an account?{" "}
+                <Link to="/login" className="font-semibold text-roast transition hover:text-toska">
+                    Login
+                </Link>
             </p>
         </form>
-    )
-}
+    );
+};
