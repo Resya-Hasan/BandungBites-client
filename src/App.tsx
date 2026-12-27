@@ -8,11 +8,11 @@ import { useDispatch, useSelector } from 'react-redux';
 import type { AppDispatch, RootState } from './store/store'
 import { refreshSession } from './features/auth/authSlice'
 import { useEffect } from 'react';
-import ProtectedRoute from './components/auth/ProtectedRoute'
-import PublicRoute from './components/auth/PublicRoute'
+import ProtectedRoute from './components/layout/ProtectedRoute'
+import PublicRoute from './components/layout/PublicRoute'
 import Profile from './pages/user/Profile'
 import { toastOptions } from './utils/toastOptions'
-import MainLayout from './layouts/MainLayout'
+import MainLayout from './components/layout/MainLayout'
 import Favorite from './pages/user/Favorite'
 import Order from './pages/user/Order'
 import Checkout from './pages/user/checkout'
@@ -37,24 +37,25 @@ function App() {
         <div>Loading...</div>
       ) : (
         <Routes>
+          <Route element={<PublicRoute />}>
+            <Route path="/login" element={<AuthPage />} />
+            <Route path="/register" element={<AuthPage />} />
+          </Route>
+
           <Route element={<MainLayout />}>
             <Route path="/" element={<Home />} />
             <Route path="/menu/:id" element={<MenuItemDetail />} />
+
+            <Route element={<ProtectedRoute />}>
+              <Route path="/profile" element={<Profile />} />
+              <Route path="/favorites" element={<Favorite />} />
+              <Route path="/orders" element={<Order />} />
+              <Route path="/orders/:id" element={<OrderDetail />} />
+              <Route path="/cart" element={<Cart />} />
+              <Route path="/checkout" element={<Checkout />} />
+            </Route>
           </Route>
 
-          <Route element={<PublicRoute />}>
-            <Route path="/register" element={<AuthPage />} />
-            <Route path="/login" element={<AuthPage />} />
-          </Route>
-
-          <Route element={<ProtectedRoute />}>
-            <Route path="/profile" element={<Profile />} />
-            <Route path="/favorites" element={<Favorite />} />
-            <Route path="/orders" element={<Order />} />
-            <Route path="/orders/:id" element={<OrderDetail />} />
-            <Route path="/cart" element={<Cart />} />
-            <Route path="/checkout" element={<Checkout />} />
-          </Route>
         </Routes>
       )}
     </>

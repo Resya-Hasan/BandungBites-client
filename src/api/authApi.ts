@@ -29,12 +29,8 @@ export const logout = async () => {
     return response.data
 }
 
-export const getMe = async (accessToken: string | null) => {
-    const response = await api.get<GetMeResponse>("/auth/me", {
-        headers: {
-            Authorization: `Bearer ${accessToken}`
-        }
-    })
+export const getMe = async () => {
+    const response = await api.get<GetMeResponse>("/auth/me")
 
     return response.data
 }

@@ -33,7 +33,9 @@ export const refreshSession = createAsyncThunk(
 
             const accessToken = tokenResponse.data.accessToken;
 
-            const userResponse = await getMe(accessToken);
+            thunkAPI.dispatch(setAccessToken(accessToken));
+
+            const userResponse = await getMe();
 
             return {
                 accessToken,
@@ -47,17 +49,17 @@ export const refreshSession = createAsyncThunk(
 );
 
 const authSlice = createSlice({
-    name: "auth", // <---  The name of the slice
-    initialState, // <---  initial data on the slice
-    reducers: { // <-- A reducer is a place within a slice where functions for modifying data are stored.
-        setCredentials: ( // <-- example of a data modification function
-            state, // <-- the state auth currently being managed by Redux
-            action: PayloadAction<{ // <-- instructions sent along with the necessary data
+    name: "auth",
+    initialState,
+    reducers: {
+        setCredentials: (
+            state,
+            action: PayloadAction<{
                 user: User;
                 accessToken: string
             }>
         ) => {
-            state.user = action.payload.user; // action.payload is the data sent along with the instructions to modify the state
+            state.user = action.payload.user;
             state.accessToken = action.payload.accessToken;
             state.status = "authenticated";
         },
