@@ -1,7 +1,7 @@
 import type { ButtonHTMLAttributes } from "react";
 import { Spinner } from "./Spinner";
 
-type Variant = "primary" | "outline" | "soft";
+type Variant = "primary" | "outline" | "soft" | "danger";
 
 interface LoadingButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
     loading?: boolean;
@@ -13,6 +13,7 @@ const VARIANTS: Record<Variant, string> = {
     primary: "bg-roast text-white shadow-md hover:bg-espresso hover:shadow-lg",
     outline: "border-2 border-roast text-roast hover:bg-roast/10",
     soft: "bg-sand text-roast hover:bg-sand-dark",
+    danger: "bg-red-600 text-white shadow-md hover:bg-red-700",
 };
 
 const LoadingButton = ({

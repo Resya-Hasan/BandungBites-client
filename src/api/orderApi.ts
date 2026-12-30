@@ -11,17 +11,17 @@ export const getOrdersMe = async () => {
     return response.data
 }
 
-export const getOrders = async () => {
-    const response = await api.get<ResponseOrders>("/order")
-    return response.data
-}
-
 export const getOrderById = async (orderId: string) => {
     const response = await api.get<ResponseOrder>(`/order/${orderId}`)
     return response.data
 }
 
+export const getOrders = async () => {
+    const response = await api.get<ResponseOrders>("/order")
+    return response.data
+}
+
 export const updateOrder = async (orderId: string, updatedData: any) => {
-    const response = await api.put(`/order/${orderId}`, updatedData)
+    const response = await api.patch(`/order/${orderId}/status`, updatedData)
     return response.data
 }

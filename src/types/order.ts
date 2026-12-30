@@ -15,7 +15,8 @@ export interface OrderItem {
     subtotal: number;
 }
 
-export type OrderStatus = "pending" | "preparing" | "ready" | "completed" | "cancelled";
+export type OrderStatus = "pending" | "confirmed" | "preparing" | "ready" | "completed" | "cancelled";
+export type OrderType = "dine-in" | "takeaway" | "delivery";
 
 export interface Order {
     _id: string;

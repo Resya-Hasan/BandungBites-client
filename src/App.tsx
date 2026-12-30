@@ -18,6 +18,12 @@ import Order from './pages/user/Order'
 import Checkout from './pages/user/checkout'
 import OrderDetail from './pages/user/OrderDetail'
 import Cart from './pages/user/cart'
+import AdminCategories from './pages/admin/AdminCategories'
+import AdminRoute from './components/layout/AdminRoute'
+import AdminLayout from './components/admin/AdminLayout'
+import AdminMenu from './pages/admin/AdminMenu'
+import AdminOrders from './pages/admin/AdminOrders'
+import Dashboard from './pages/admin/Dashbord'
 
 function App() {
   const dispatch = useDispatch<AppDispatch>();
@@ -34,7 +40,9 @@ function App() {
       <Toaster position="top-right" gutter={10} toastOptions={toastOptions} />
 
       {status === "idle" || status === "loading" ? (
-        <div>Loading...</div>
+        <div className="flex justify-center items-center h-screen">
+          <div className="animate-spin rounded-full h-32 w-32 border-t-2 border-b-2 border-gray-900"></div>
+        </div>
       ) : (
         <Routes>
           <Route element={<PublicRoute />}>
@@ -53,6 +61,15 @@ function App() {
               <Route path="/orders/:id" element={<OrderDetail />} />
               <Route path="/cart" element={<Cart />} />
               <Route path="/checkout" element={<Checkout />} />
+            </Route>
+          </Route>
+
+          <Route element={<AdminRoute />}>
+            <Route path="/admin" element={<AdminLayout />}>
+              <Route index element={<Dashboard />} />
+              <Route path="orders" element={<AdminOrders />} />
+              <Route path="menu" element={<AdminMenu />} />
+              <Route path="categories" element={<AdminCategories />} />
             </Route>
           </Route>
 
