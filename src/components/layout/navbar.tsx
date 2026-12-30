@@ -37,7 +37,7 @@ export const Navbar = () => {
                 const y = window.scrollY;
                 const max = document.documentElement.scrollHeight - window.innerHeight;
                 setScrolled(y > 8);
-                
+
                 setHidden(y > 120 && y > lastY.current);
                 lastY.current = y;
                 if (barRef.current) {
@@ -87,7 +87,7 @@ export const Navbar = () => {
                 </Link>
 
                 {/* Pill links (desktop) */}
-                {isAuthenticated && (
+                {/* {isAuthenticated && (
                     <ul className="hidden items-center gap-1 rounded-full bg-white/60 p-1 ring-1 ring-sand-dark/60 md:flex">
                         {LINKS.map((l) => (
                             <li key={l.to}>
@@ -106,7 +106,7 @@ export const Navbar = () => {
                             </li>
                         ))}
                     </ul>
-                )}
+                )} */}
 
                 {/* Right side */}
                 <div className="flex items-center gap-2 md:gap-3">
@@ -114,6 +114,24 @@ export const Navbar = () => {
 
                     {isAuthenticated ? (
                         <>
+                            <ul className="hidden items-center gap-1 rounded-full bg-white/60 p-1 ring-1 ring-sand-dark/60 md:flex">
+                                {LINKS.map((l) => (
+                                    <li key={l.to}>
+                                        <NavLink
+                                            to={l.to}
+                                            className={({ isActive }) =>
+                                                `flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold transition duration-300 active:scale-95 ${isActive
+                                                    ? "bg-roast text-white shadow-sm"
+                                                    : "text-roast hover:bg-sand"
+                                                }`
+                                            }
+                                        >
+                                            <span className="text-lg">{l.icon}</span>
+                                            {l.label}
+                                        </NavLink>
+                                    </li>
+                                ))}
+                            </ul>
                             <NavLink
                                 to="/cart"
                                 aria-label={`Cart, ${cartCount} items`}

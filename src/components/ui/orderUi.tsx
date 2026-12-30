@@ -1,9 +1,10 @@
-import { MdDeliveryDining } from "react-icons/md";
+import { MdDeliveryDining, MdTakeoutDining } from "react-icons/md";
 import { FaBowlFood } from "react-icons/fa6";
 import type { OrderStatus } from "../../types/order";
 
 export const STATUS_STYLE: Record<OrderStatus, { label: string; className: string; active: boolean }> = {
     pending: { label: "Pending", className: "bg-gold/25 text-roast", active: true },
+    confirmed: { label: "Confirmed", className: "bg-toska-50 text-toska-dark", active: true },
     preparing: { label: "Preparing", className: "bg-sand text-roast", active: true },
     ready: { label: "Ready", className: "bg-toska-50 text-toska-dark", active: true },
     completed: { label: "Completed", className: "bg-toska text-white", active: false },
@@ -37,20 +38,23 @@ export const StatusBadge = ({ status }: { status?: OrderStatus }) => {
     );
 };
 
-export const OrderTypeLabel = ({
-    type,
-    tableNumber,
-}: {
-    type: string;
-    tableNumber?: string | number;
-}) =>
-    type === "delivery" ? (
-        <span className="inline-flex items-center gap-1.5">
-            <MdDeliveryDining className="text-xl text-gold" /> Delivery
-        </span>
-    ) : (
+export const OrderTypeLabel = ({ type, tableNumber }: { type: string; tableNumber?: string }) => {
+    if (type === "delivery")
+        return (
+            <span className="inline-flex items-center gap-1.5">
+                <MdDeliveryDining className="text-xl text-gold" /> Delivery
+            </span>
+        );
+    if (type === "takeaway")
+        return (
+            <span className="inline-flex items-center gap-1.5">
+                <MdTakeoutDining className="text-xl text-roast" /> Takeaway
+            </span>
+        );
+    return (
         <span className="inline-flex items-center gap-1.5">
             <FaBowlFood className="text-lg text-toska" />
             {tableNumber ? `Table ${tableNumber}` : "Dine-in"}
         </span>
     );
+};

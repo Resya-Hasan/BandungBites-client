@@ -9,6 +9,7 @@ import {
     MdContentCopy,
     MdDoneAll,
     MdRestaurant,
+    MdThumbUp,
 } from "react-icons/md";
 import { getOrderById } from "../../api/orderApi";
 import type { Order, OrderStatus } from "../../types/order";
@@ -20,6 +21,7 @@ import { OrderTypeLabel, StatusBadge, formatDate } from "../../components/ui/ord
 
 const STEPS: { status: OrderStatus; label: string; icon: React.ReactNode }[] = [
     { status: "pending", label: "Placed", icon: <MdAccessTime /> },
+    { status: "confirmed", label: "Confirmed", icon: <MdThumbUp /> },
     { status: "preparing", label: "Preparing", icon: <MdRestaurant /> },
     { status: "ready", label: "Ready", icon: <MdCheckCircleOutline /> },
     { status: "completed", label: "Completed", icon: <MdDoneAll /> },
@@ -88,10 +90,9 @@ const OrderDetail = () => {
         );
     }
 
-    const isDelivery = order.type === "delivery";
-    const status: OrderStatus = order.status ?? "pending";
+    const status = String(order.status ?? "pending").toLowerCase() as OrderStatus;
     const isCancelled = status === "cancelled";
-    const currentStep = STEPS.findIndex((s) => s.status === status);
+    const currentStep = Math.max(0, STEPS.findIndex((s) => s.status === status));
     const itemCount = order.items.reduce((sum, it) => sum + it.quantity, 0);
 
     return (
@@ -152,24 +153,21 @@ const OrderDetail = () => {
                                             {i > 0 && (
                                                 <span
                                                     aria-hidden
-                                                    className={`absolute right-1/2 top-5 h-0.5 w-full -translate-y-1/2 transition-colors duration-700 ${
-                                                        i <= currentStep ? "bg-toska" : "bg-sand-dark"
-                                                    }`}
+                                                    className={`absolute right-1/2 top-5 h-0.5 w-full -translate-y-1/2 transition-colors duration-700 ${i <= currentStep ? "bg-toska" : "bg-sand-dark"
+                                                        }`}
                                                 />
                                             )}
                                             <span
-                                                className={`relative z-10 flex h-10 w-10 items-center justify-center rounded-full text-xl transition duration-500 ${
-                                                    done || current
-                                                        ? "bg-toska text-white"
-                                                        : "bg-sand text-muted"
-                                                } ${current && status !== "completed" ? "ring-4 ring-toska/25 motion-safe:animate-pulse" : ""}`}
+                                                className={`relative z-10 flex h-10 w-10 items-center justify-center rounded-full text-xl transition duration-500 ${done || current
+                                                    ? "bg-toska text-white"
+                                                    : "bg-sand text-muted"
+                                                    } ${current && status !== "completed" ? "ring-4 ring-toska/25 motion-safe:animate-pulse" : ""}`}
                                             >
                                                 {step.icon}
                                             </span>
                                             <span
-                                                className={`text-center text-xs font-semibold ${
-                                                    done || current ? "text-espresso" : "text-muted"
-                                                }`}
+                                                className={`text-center text-xs font-semibold ${done || current ? "text-espresso" : "text-muted"
+                                                    }`}
                                             >
                                                 {step.label}
                                             </span>
@@ -189,22 +187,31 @@ const OrderDetail = () => {
                                 <div className="flex items-center justify-between gap-4">
                                     <dt className="text-muted">Type</dt>
                                     <dd className="font-semibold text-espresso">
-                                        <OrderTypeLabel type={order.type} />
+                                        <OrderTypeLabel type={order.type} tableNumber={order.tableNumber} />
                                     </dd>
                                 </div>
-                                {isDelivery ? (
+
+                                {order.type === "delivery" && (
                                     <div className="flex justify-between gap-4">
                                         <dt className="shrink-0 text-muted">Address</dt>
-                                        <dd className="text-right font-semibold text-espresso">
-                                            {order.deliveryAddress}
-                                        </dd>
+                                        <dd className="text-right font-semibold text-espresso">{order.deliveryAddress}</dd>
                                     </div>
-                                ) : (
+                                )}
+
+                                {order.type === "dine-in" && (
                                     <div className="flex justify-between gap-4">
                                         <dt className="text-muted">Table</dt>
                                         <dd className="font-semibold text-espresso">{order.tableNumber}</dd>
                                     </div>
                                 )}
+
+                                {order.type === "takeaway" && (
+                                    <div className="flex justify-between gap-4">
+                                        <dt className="text-muted">Pickup</dt>
+                                        <dd className="font-semibold text-espresso">Collect at the counter</dd>
+                                    </div>
+                                )}
+
                                 {order.notes && (
                                     <div className="flex justify-between gap-4">
                                         <dt className="shrink-0 text-muted">Note</dt>

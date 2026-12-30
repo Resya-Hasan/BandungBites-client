@@ -12,7 +12,7 @@ export const createCategory = async (categoryData: CategoryData) => {
 }
 
 export const updateCategory = async (id: string, categoryData: CategoryData) => {
-    const response = await api.put<ResponseCategory>(`/category/${id}`, categoryData)
+    const response = await api.patch<ResponseCategory>(`/category/${id}`, categoryData)
     return response.data
 }
 

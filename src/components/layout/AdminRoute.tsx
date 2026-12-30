@@ -1,24 +1,14 @@
-import { Navigate, Outlet } from "react-router";
+import { Navigate, Outlet, useLocation } from "react-router";
 import { useSelector } from "react-redux";
 import type { RootState } from "../../store/store";
 
 const AdminRoute = () => {
-    const { user, status } = useSelector(
-        (state: RootState) => state.auth
-    );
+    const accessToken = useSelector((s: RootState) => s.auth.accessToken);
+    const role = useSelector((s: RootState) => s.auth.user?.role);
+    const location = useLocation();
 
-    if (status === "idle" || status === "loading") {
-        return <div>Loading...</div>;
-    }
-
-    if (status === "unauthenticated") {
-        return <Navigate to="/login" replace />;
-    }
-
-    if (user?.role !== "admin") {
-        return <Navigate to="/" replace />;
-    }
-
+    if (!accessToken) return <Navigate to="/login" replace state={{ from: location.pathname }} />;
+    if (role !== "admin") return <Navigate to="/" replace />;
     return <Outlet />;
 };
 
